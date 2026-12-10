@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Playwright Cross-Browser Parallel Suite" parallel="Tests" thread-count="3" data-provider-thread-count="3">
+	    
+	<listeners>
+        <listener class-name="com.automation.listener.TestFailureListener"/>
+        <listener class-name="com.automation.listener.RetryTransformer"/>
+    </listeners>
+    
+    <test name="E2E Order Tests Chromium Regression">
+        <parameter name="browser" value="chromium"/>
+         <classes>
+             <!--<class name="com.automation.tests.FirstPlaywrightTest"/>-->
+             <!--<class name="com.automation.tests.DropdownTest"/>-->
+             <!--<class name="com.automation.tests.AlertTest"/>-->
+             <!--<class name="com.automation.tests.NewTabTest"/> -->
+              <class name="com.automation.tests.TableTest"/> 
+             <!-- <class name="com.automation.tests.FrameTest"/> -->
+         </classes>
+    </test>
+
+ <test name="E2E Order Tests Firefox Regression">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+                <!--<class name="com.automation.tests.FirstPlaywrightTest"/>-->
+             <!--<class name="com.automation.tests.DropdownTest"/>-->
+             <!--<class name="com.automation.tests.AlertTest"/>-->
+             <!--<class name="com.automation.tests.NewTabTest"/> -->
+             <!-- <class name="com.automation.tests.TableTest"/> -->
+             <!--<class name="com.automation.tests.FrameTest"/>-->
+        </classes>
+    </test>
+    </suite>
+    

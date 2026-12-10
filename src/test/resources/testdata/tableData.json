@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Dwayne",
+    "column": "Amount",
+    "expectedValue": "48"
+  },
+  {
+    "name": "Joe",
+    "column": "City",
+    "expectedValue": "Chennai"
+  }
+]

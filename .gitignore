@@ -1,0 +1,11 @@
+# Maven build output, traces, screenshots, ExtentReports & auth tokens
+target/
+
+# IDE & OS files
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
