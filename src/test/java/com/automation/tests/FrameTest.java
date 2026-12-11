@@ -22,6 +22,7 @@ public class FrameTest extends BaseTest{
 	    page.pause(); // <-- Opens the Playwright Inspector & "Pick Locator" crosshair automatically!
 	}*/
 	
+	
 	@Test
 	public void verifyFrameText()
 	{
@@ -30,13 +31,13 @@ public class FrameTest extends BaseTest{
 		frame.navigateTo("https://rahulshettyacademy.com/AutomationPractice/");
 		
 		frame.scrollToIframe();
-		frame.frameElements();
+		/*frame.frameElements();
 				
 		 assertThat(frame.getMentorshipHeading()).isVisible();
-		// assertThat(frame.getMentorshipHeading()).containsText("Mentorship");
-		/* 
+		 assertThat(frame.getMentorshipHeading()).containsText("Mentorship");
+		*/ 
 		 assertThat(frame.homeTab()).isVisible();
-		 assertThat(frame.homeTab()).containsText("An Academy");
+		 /*assertThat(frame.homeTab()).containsText("An Academy");
 		 
 		 
 		 //both 2 below lines works
@@ -49,12 +50,17 @@ public class FrameTest extends BaseTest{
 		 frame.homeTabJoinNow();
 		 assertThat(frame.homeTabJoinNowNextPage()).isVisible();
 		 assertThat(frame.homeTabJoinNowNextPage()).containsText("refused to connect.");
-
+			*/
+		 frame.scrollToIframe();
+		 
 		 frame.clickCurrencyToggle();
 		 System.out.println("Done....................");
+
+		 
+	     //assertThat(frame.getAllAccessHeading()).isVisible();
 		 
 		 
-	*/	
+	
 	}
 
 }

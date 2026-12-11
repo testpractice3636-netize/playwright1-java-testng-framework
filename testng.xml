@@ -14,8 +14,8 @@
              <!--<class name="com.automation.tests.DropdownTest"/>-->
              <!--<class name="com.automation.tests.AlertTest"/>-->
              <!--<class name="com.automation.tests.NewTabTest"/> -->
-              <class name="com.automation.tests.TableTest"/> 
-             <!-- <class name="com.automation.tests.FrameTest"/> -->
+              <!--<class name="com.automation.tests.TableTest"/> -->
+             <class name="com.automation.tests.FrameTest"/> 
          </classes>
     </test>
 

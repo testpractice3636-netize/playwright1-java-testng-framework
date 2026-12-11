@@ -82,12 +82,38 @@ public class FramePage extends BasePage {
 	}
 	
 	public void clickCurrencyToggle() {
-		Locator toggleContainer = courses.locator("div:has( >input)")
+		/*Locator toggleContainer = courses.locator("div:has( >input)")
 		        .filter(new Locator.FilterOptions().setHasText(Pattern.compile("Rupee|Dollar")))
 		        .locator("> input");
 
 	    // Use setForce(true) because custom CSS toggles hide the native <input> behind a styled <span>
 	    toggleContainer.locator("input").first();
-	    toggleContainer.check(new Locator.CheckOptions().setForce(true));
-	    assertThat(toggleContainer).isChecked();	}
+	    toggleContainer.check(new Locator.CheckOptions().setForce(true));*/
+		
+		
+		 Locator checkbox = courses.locator("div.onoffswitch4 input[type='checkbox']");
+		    Locator visibleSwitch = courses.locator("div.onoffswitch4 input[type='checkbox']+label");
+
+		    visibleSwitch.click();
+		    assertThat(checkbox).isChecked();
+		    
+		    
+	}
+	
+	public void courseTab()
+	{
+		page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Courses")).click();
+	}
+	
+    /*public void clickBrowseCoursesInFrame() {
+        courses.getByRole(AriaRole.LINK, new FrameLocator.GetByRoleOptions().setName("Browse Courses"))
+               .locator("visible=true")
+               .click();
+    }
+
+    public Locator getAllAccessHeading() {
+        return courses.getByRole(AriaRole.LINK,
+                new FrameLocator.GetByRoleOptions().setName("All Access Membership"));
+    }*/
+
 }
