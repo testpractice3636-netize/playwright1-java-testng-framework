@@ -8,6 +8,7 @@ import com.microsoft.playwright.options.AriaRole;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
+import java.util.List;
 import java.util.regex.Pattern;
 public class FramePage extends BasePage {
 
@@ -42,12 +43,15 @@ public class FramePage extends BasePage {
 		 
 	}
 	
-	public Locator homeTab()
+	public void homeTab()
 	{
 		courses.getByRole(AriaRole.LINK, new FrameLocator.GetByRoleOptions().setName("Home")).locator("visible=true").click();
+		
+	}
+	public Locator homeTabHeading()
+	{
 		 return courses.getByRole(AriaRole.HEADING, new FrameLocator.GetByRoleOptions().setName("An Academy"));
 	}
-	
 	public void homeTabJoinNow()
 	{
 		courses.locator("a.btn-min-block:has-text('JOIN NOW')").click();
@@ -100,20 +104,109 @@ public class FramePage extends BasePage {
 		    
 	}
 	
-	public void courseTab()
+	public void openCoursesTab()
 	{
-		page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Courses")).click();
+		courses.getByRole(AriaRole.LINK, new FrameLocator.GetByRoleOptions().setName("Courses").setExact(true)).locator("visible=true").click();
 	}
 	
-    /*public void clickBrowseCoursesInFrame() {
-        courses.getByRole(AriaRole.LINK, new FrameLocator.GetByRoleOptions().setName("Browse Courses"))
-               .locator("visible=true")
-               .click();
+   public void courseTabSearch(String cName) {
+	   
+       courses.getByPlaceholder("Search product names").fill(cName);
     }
+   
+   public Locator courseTabSearchResult(String courseName)
+   {
+	   return courses.locator("h2")
+               .filter(new Locator.FilterOptions().setHasText(courseName));
+   }
+   
+   public void courseTabDropdown(String authorName, String sortOption, String productType)
+    {
+	   Locator authorFilter = courses.locator("#heap_author-filter").locator("visible=true");
+       authorFilter.click();
+       courses.getByRole(AriaRole.OPTION,
+               new FrameLocator.GetByRoleOptions().setName(authorName).setExact(true)).click();
+       assertThat(authorFilter).containsText(authorName); // Wait for React state settle!
 
-    public Locator getAllAccessHeading() {
-        return courses.getByRole(AriaRole.LINK,
-                new FrameLocator.GetByRoleOptions().setName("All Access Membership"));
-    }*/
+       // 2. Sort Dropdown
+       Locator sortFilter = courses.locator("#heap_product-sort").locator("visible=true");
+       sortFilter.click();
+       courses.getByRole(AriaRole.OPTION,
+               new FrameLocator.GetByRoleOptions().setName(sortOption).setExact(true)).click();
+       assertThat(sortFilter).containsText(sortOption);
 
+       // 3. Product Type Filter (Fixed missing '#'!)
+       Locator typeFilter = courses.locator("#heap_product-type-filter").locator("visible=true");
+       typeFilter.click();
+       courses.getByRole(AriaRole.OPTION,
+               new FrameLocator.GetByRoleOptions().setName(productType).setExact(true)).click();
+       assertThat(typeFilter).containsText(productType);
+	   
+	   /*courses.locator("#heap_author-filter").click();
+       courses.getByRole(AriaRole.OPTION,
+               new FrameLocator.GetByRoleOptions().setName(authorName).setExact(true))
+              .click();
+       assertThat(authorFilter).containsText(authorName); // Wait for React state settle!
+
+       courses.locator("#heap_product-sort").locator("visible=true").click();
+       
+       courses.getByRole(AriaRole.OPTION, new FrameLocator.GetByRoleOptions().setName("Name (A-Z)").setExact(true)).click();
+       
+       
+       courses.locator("#heap_product-type-filter").locator("visible=true").click();
+       
+       courses.getByRole(AriaRole.OPTION, new FrameLocator.GetByRoleOptions().setName("Course").setExact(true)).click();
+	
+       return courses.locator("#heap_author-filter");*/
+   }
+   
+   public Locator courseTabDropdownResult(String fil2)
+   {
+	   return courses.locator("h2")
+	           .filter(new Locator.FilterOptions().setHasText(fil2));
+   }
+   public List<String> getAllAuthorOptions() {
+       courses.locator("#heap_author-filter").locator("visible=true").click();
+       return courses.getByRole(AriaRole.OPTION).allTextContents();
+   }
+   
+   public Locator more()
+   {
+	   Locator moreList = courses.getByRole(AriaRole.LINK, new FrameLocator.GetByRoleOptions().setName("More"));
+	   moreList.hover();
+	   
+	   //above working but below not working
+	   Page aboutUsTab = page.waitForPopup(() -> {
+	   courses.getByRole(AriaRole.LINK,new FrameLocator.GetByRoleOptions().setName("About us").setExact(true))
+	   .locator("visible=true")
+	   .click();
+	   });
+	   try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	   aboutUsTab.waitForLoadState();
+	  return aboutUsTab.getByText("1M+",new Page.GetByTextOptions().setExact(true));
+	   
+   }
+   public void practiceTab()
+   {
+	   courses.getByRole(AriaRole.NAVIGATION)
+	   			.getByRole(AriaRole.LINK, new Locator.GetByRoleOptions().setName("Practice").setExact(true)).click();
+   }
+   public void practice(String name, String email)
+   {
+	   courses.getByPlaceholder("Your Name*").fill(name);
+	   courses.getByPlaceholder("Your Email*").fill(email);
+	   courses.locator("#agreeTerms").check();
+	   courses.getByRole(AriaRole.BUTTON, new FrameLocator.GetByRoleOptions().setName("Submit").setExact(true)).click();
+	   
+   }
+   public String getEmailValidationTooltip() {
+       return courses.getByPlaceholder("Your Email*")
+                     .evaluate("el => el.validationMessage")
+                     .toString();
+   }
 }

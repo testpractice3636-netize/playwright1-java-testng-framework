@@ -9,6 +9,7 @@ import org.testng.annotations.*;
 import com.automation.factory.PlaywrightFactory;
 import com.automation.utils.ConfigReader;
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.AriaRole;
 
 public class BaseTest {
     private static final Path AUTH_FILE = Paths.get("target/auth/auth-state.json");
@@ -23,26 +24,7 @@ public class BaseTest {
         return false;
     }
 
-    @BeforeSuite(alwaysRun = true)
-    public void generateAuthState() throws Exception {
-        Files.createDirectories(AUTH_FILE.getParent());
-        boolean isHeadless = ConfigReader.getBoolean("headless");
-        String browserName = ConfigReader.get("browser").toLowerCase().trim();
-
-        try (Playwright pw = Playwright.create();
-             Browser browser = PlaywrightFactory.createBrowserInstance(pw, browserName, isHeadless);
-             BrowserContext authContext = browser.newContext()) {
-
-            Page authPage = authContext.newPage();
-            authPage.navigate(ConfigReader.getUrl());
-            authPage.locator("#user-name").fill(ConfigReader.get("username"));
-            authPage.locator("#password").fill(ConfigReader.get("password"));
-            authPage.locator("#login-button").click();
-            authPage.waitForURL("**/inventory.html");
-
-            authContext.storageState(new BrowserContext.StorageStateOptions().setPath(AUTH_FILE));
-        }
-    }
+   
 
     @Parameters({"browser"})
     @BeforeMethod(alwaysRun = true)
@@ -104,12 +86,13 @@ public class BaseTest {
 
                 Page authPage = authContext.newPage();
                 authPage.navigate(ConfigReader.getUrl());
-                authPage.locator("#user-name").fill(ConfigReader.get("username"));
-                authPage.locator("#password").fill(ConfigReader.get("password"));
-                authPage.locator("#login-button").click();
-                authPage.waitForURL("**/inventory.html");
-
+                authPage.getByPlaceholder("email@example.com").fill(ConfigReader.get("username"));
+                authPage.getByPlaceholder("enter your passsword").fill(ConfigReader.get("password"));
+                authPage.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login")).click();
+                //authPage.waitForURL("**/dashboard/dash");
+                authPage.locator(".card-body").first().waitFor();
                 authContext.storageState(new BrowserContext.StorageStateOptions().setPath(AUTH_FILE));
+
             }
         } catch (Exception e) {
             throw new RuntimeException("Failed to generate auth storageState: " + e.getMessage(), e);

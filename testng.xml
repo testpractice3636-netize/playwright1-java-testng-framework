@@ -15,7 +15,10 @@
              <!--<class name="com.automation.tests.AlertTest"/>-->
              <!--<class name="com.automation.tests.NewTabTest"/> -->
               <!--<class name="com.automation.tests.TableTest"/> -->
-             <class name="com.automation.tests.FrameTest"/> 
+             <!--<class name="com.automation.tests.FrameTest"/> -->
+             <!-- <class name="com.automation.rsa.tests.RSALoginTest"/> -->
+              <class name="com.automation.rsa.tests.CatalogTest"/> 
+             <!--<class name="com.automation.rsa.tests.MyCartTest"/>-->
          </classes>
     </test>
 

@@ -7,8 +7,10 @@ import com.microsoft.playwright.Page;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class FrameTest extends BaseTest{
@@ -35,9 +37,9 @@ public class FrameTest extends BaseTest{
 				
 		 assertThat(frame.getMentorshipHeading()).isVisible();
 		 assertThat(frame.getMentorshipHeading()).containsText("Mentorship");
-		*/ 
-		 assertThat(frame.homeTab()).isVisible();
-		 /*assertThat(frame.homeTab()).containsText("An Academy");
+		
+		 assertThat(frame.homeTabHeading()).isVisible();
+		 */ /*assertThat(frame.homeTab()).containsText("An Academy");
 		 
 		 
 		 //both 2 below lines works
@@ -50,17 +52,46 @@ public class FrameTest extends BaseTest{
 		 frame.homeTabJoinNow();
 		 assertThat(frame.homeTabJoinNowNextPage()).isVisible();
 		 assertThat(frame.homeTabJoinNowNextPage()).containsText("refused to connect.");
-			*/
+			
 		 frame.scrollToIframe();
 		 
 		 frame.clickCurrencyToggle();
-		 System.out.println("Done....................");
+*/
+		//frame.homeTab();
+		 /* frame.openCoursesTab();
 
-		 
-	     //assertThat(frame.getAllAccessHeading()).isVisible();
-		 
-		 
-	
+		 frame.courseTabSearch("Playwright");
+			 assertThat(frame.courseTabSearchResult("Playwright JS/TS Automation Testing from Scratch")).isVisible();
+			 System.out.println("Done....................2");
+			 frame.courseTabDropdown("Rahul Shetty","Name (A-Z)","Course");
+			
+			 // assertThat(frame.courseTabDropdown("Rahul Shetty", "Recommended order")).containsText("Rahul Shetty");
+			
+			 List<String> actualAuthors = frame.getAllAuthorOptions();
+		     Assert.assertTrue(actualAuthors.contains("Rahul Shetty"));
+		     Assert.assertTrue(actualAuthors.contains("Rahul Shetty (Venkatesh)")); 
+		
+		        
+		   System.out.println("Done....................3");
+		 assertThat(frame.courseTabDropdownResult("2026 -ISTQB Certified Tester Foundation level -Crash Course")).isVisible();
+		 */
+		assertThat(frame.more()).isVisible();
+		/*frame.practiceTab();
+		frame.practice("Test", "Test@test.com");*/
+		System.out.println("Done....................4");
 	}
 
+	 
+	    public void verifyInvalidEmailTooltipInPracticeForm() {
+	        FramePage frame = new FramePage(getPage());
+	        frame.navigateTo("https://rahulshettyacademy.com/AutomationPractice/");
+	        frame.practiceTab();
+
+	        frame.practice("Test User", "invalid-email-without-at");
+
+	        String tooltip = frame.getEmailValidationTooltip();
+	        System.out.println("..................."+tooltip+"...........");
+	        Assert.assertTrue(tooltip.contains("@"),
+	                "Expected HTML5 email tooltip mentioning '@', but got: " + tooltip);
+	    }
 }
