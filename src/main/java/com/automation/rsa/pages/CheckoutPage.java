@@ -1,5 +1,6 @@
 package com.automation.rsa.pages;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -49,13 +50,20 @@ public class CheckoutPage extends BasePage {
     }
 	public List<String> getOrderIds() {
 	    Locator orderIdLabels = page.locator(".em-spacer-1 label.ng-star-inserted");
-	   orderIdLabels.first().waitFor();
+	    page.waitForCondition(() -> !readCleanOrderIds(orderIdLabels).isEmpty());
+	    return readCleanOrderIds(orderIdLabels);
+	}
 
-	    return orderIdLabels.allTextContents()
-	            .stream()
-	            .map(text -> text.replace("|", "").trim())
-	            .filter(id -> !id.isEmpty())
-	            .toList();
+	private List<String> readCleanOrderIds(Locator orderIdLabels) {
+	    List<String> rawTexts = orderIdLabels.allTextContents();
+	    List<String> cleaned = new ArrayList<>();
+	    for (int i = 0; i < rawTexts.size(); i++) {
+	        String id = rawTexts.get(i).replace("|", "").trim();
+	        if (!id.isEmpty()) {
+	            cleaned.add(id);
+	        }
+	    }
+	    return List.copyOf(cleaned);
 	}
 
 	public void openOrderHistory() {

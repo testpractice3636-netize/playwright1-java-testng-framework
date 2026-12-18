@@ -73,7 +73,8 @@ public class CatalogTest extends BaseTest{
 		}
 
 		checkout.openOrderHistory();
-
+		assertThat(checkout.getOrderSuccessHeading()).isVisible();
+		
 		for (String id : orderIds) {
 		    assertThat(checkout.orderRowFor(id)).isVisible();
 		}	

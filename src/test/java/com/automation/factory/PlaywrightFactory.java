@@ -16,9 +16,12 @@ public class PlaywrightFactory {
         String browserName = resolveBrowserName(xmlBrowser);
         tlBrowserName.set(browserName);
 
-        boolean isHeadless = Boolean.parseBoolean(ConfigReader.get("headless"));
+        boolean isHeadless = ConfigReader.getBoolean("headless");
         Playwright pw = Playwright.create();
+        tlPlaywright.set(pw);
+
         Browser browser = createBrowserInstance(pw, browserName, isHeadless);
+        tlBrowser.set(browser);
 
         Browser.NewContextOptions contextOptions = new Browser.NewContextOptions();
         if (authFilePath != null && Files.exists(authFilePath)) {
@@ -26,15 +29,12 @@ public class PlaywrightFactory {
         }
 
         BrowserContext context = browser.newContext(contextOptions);
-        Page page = context.newPage();
-
-        page.setDefaultTimeout(Double.parseDouble(ConfigReader.get("timeout")));
-
-        tlPlaywright.set(pw);
-        tlBrowser.set(browser);
         tlContext.set(context);
+
+        Page page = context.newPage();
         tlPage.set(page);
 
+        page.setDefaultTimeout(Double.parseDouble(ConfigReader.get("timeout")));
         return page;
     }
 
@@ -68,10 +68,26 @@ public class PlaywrightFactory {
     }
 
     public static void closeAll() {
-        if (tlPage.get() != null) { tlPage.get().close(); tlPage.remove(); }
-        if (tlContext.get() != null) { tlContext.get().close(); tlContext.remove(); }
-        if (tlBrowser.get() != null) { tlBrowser.get().close(); tlBrowser.remove(); }
-        if (tlPlaywright.get() != null) { tlPlaywright.get().close(); tlPlaywright.remove(); }
-        tlBrowserName.remove();
+        try {
+            if (tlPage.get() != null) tlPage.get().close();
+        } finally {
+            try {
+                if (tlContext.get() != null) tlContext.get().close();
+            } finally {
+                try {
+                    if (tlBrowser.get() != null) tlBrowser.get().close();
+                } finally {
+                    try {
+                        if (tlPlaywright.get() != null) tlPlaywright.get().close();
+                    } finally {
+                        tlPage.remove();
+                        tlContext.remove();
+                        tlBrowser.remove();
+                        tlPlaywright.remove();
+                        tlBrowserName.remove();
+                    }
+                }
+            }
+        }
     }
 }
